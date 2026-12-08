@@ -25,3 +25,8 @@ from MSVC STL - only MSVC with Visual Studio generator can handle this because i
 support of modules. Other combinations (MSVC + Ninja or ClangCl + Visual Studio) cannot be used.
 So if you want to try using Clang on Windows with C++ modules, try [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw). You can also check [my own LLVM distribution](https://github.com/projekt-jkj/llvm_moduly)
 but it is still in development and is definitely less mature then other distributions.
+
+## More info
+
+- [Czech version](https://github.com/basvas-jkj/cpp_modules/blob/main/info.cs.txt)
+- [English version](https://github.com/basvas-jkj/cpp_modules/blob/main/info.en.txt)
