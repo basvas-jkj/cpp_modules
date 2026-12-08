@@ -21,12 +21,8 @@ elseif(CMAKE_VERSION VERSION_LESS_EQUAL "4.2.3")
 	set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "d0edc3af-4c50-42ea-a356-e2862fe7a444")
 elseif(CMAKE_VERSION VERSION_LESS_EQUAL "4.3.4")
 	set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "451f2fe2-a8a2-47c3-bc32-94786d8fc91b")
-elseif(CMAKE_VERSION VERSION_LESS_EQUAL "4.4.3")
+elseif(CMAKE_VERSION VERSION_LESS_EQUAL "4.4.5")
 	set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
-else()
-	set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
-	message(WARNING "Unknown version of CMake. (${CMAKE_VERSION})")
-	message(STATUS "Use default value of CMAKE_EXPERIMENTAL_CXX_IMPORT_STD. (${CMAKE_EXPERIMENTAL_CXX_IMPORT_STD})")
 endif()
 
 set(IS_VS OFF)
@@ -187,6 +183,7 @@ function(__add_header_unit type header_unit_target header pcm_path)
 				"/exportHeader"
 				"/headerName:angle" "${header}"
 				"/ifcOutput" "${pcm_path}"
+				${CMAKE_CXX_FLAGS}
 			)
 		elseif(type STREQUAL "USER")
 			set(PARAMS
@@ -194,6 +191,7 @@ function(__add_header_unit type header_unit_target header pcm_path)
 				"/exportHeader"
 				"/headerName:angle" "${CMAKE_CURRENT_SOURCE_DIR}/${header}"
 				"/ifcOutput" "${pcm_path}"
+				${CMAKE_CXX_FLAGS}
 			)
 		else()
 			set(VCPKG_INCLUDE_PATH "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
@@ -203,6 +201,7 @@ function(__add_header_unit type header_unit_target header pcm_path)
 				"/headerName:angle" "${VCPKG_INCLUDE_PATH}/${header}"
 				"/ifcOutput" "${pcm_path}"
 				"/I" "${VCPKG_INCLUDE_PATH}"
+				${CMAKE_CXX_FLAGS}
 			)
 		endif()
 	endif()
