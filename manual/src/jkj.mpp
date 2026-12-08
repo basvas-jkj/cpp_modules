@@ -1,0 +1,5 @@
+export module jkj;
+import std;
+
+int function(int);
+export void procedure(int);
