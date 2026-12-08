@@ -9,20 +9,19 @@ If you’re playing with modules or want a minimal, practical setup without extr
 If you want to see larger example, you can check my older project, fully rewritten to use C++ modules:
 👉 https://github.com/basvas-jkj/oul (it fails to compile currently)
 
-## Repository structure
+I also tried to create newer script which requires manually declare modules and they dependencies.
+It was supposed to allow faster compilation without dependency scanning but it would be very unnatural
+to use. I generally lost interest in C++ modules in CMake so it's not finished.
+You can find my results in branch `manual_modules`.
 
-auto/
-- original script which enables automatic dependency scanning and header units helpers
+## Recommended tools
 
-manual/
-- newer script which requires manually declare modules and they dependencies
-- it allows faster compilation without dependency scanning
-- still in progress
+- GCC or Clang on Linux (either libc++ or libstdc++) - Ninja generator only
+- MSVC on Windows with Visual Studio generator
+- MinGW-based Clang toolchain
 
-cmake_helpers.cmake
-- some useful bash aliases for cmake presets (including autocomplete definition)
-- usable in any cmake preset based project without changes
-
-crun
-- allows to run built program easily
-- requires update to be usable in different projects
+Most common Clang distribution of Windows won't work because CMake doesn't support module std
+from MSVC STL - only MSVC with Visual Studio generator can handle this because it has it's own
+support of modules. Other combinations (MSVC + Ninja or ClangCl + Visual Studio) cannot be used.
+So if you want to try using Clang on Windows with C++ modules, try [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw). You can also check [my own LLVM distribution](https://github.com/projekt-jkj/llvm_moduly)
+but it is still in development and is definitely less mature then other distributions.
